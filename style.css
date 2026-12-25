@@ -1013,3 +1013,31 @@ body:after{
  .cad-brand-logos{gap:7px}
  .cad-brand-logos img{height:58px;padding:5px}
 }
+
+
+/* Refined high-clarity software and project visuals */
+.cad-brand-logos img{
+ height:88px!important;padding:10px!important;
+ background:#fff!important;object-fit:contain!important;
+ image-rendering:auto;filter:none!important;opacity:1!important;
+ border:1px solid rgba(65,111,137,.22)!important;
+ box-shadow:0 8px 22px rgba(24,62,83,.08)!important;
+}
+.project-art{
+ background:#eaf2f7;
+}
+.project-visual-img{
+ opacity:1!important;filter:contrast(1.06) saturate(1.08)!important;
+}
+.art-digital .project-visual-img,
+.art-lane .project-visual-img{
+ object-fit:cover!important;
+}
+.art-digital .art-caption,.art-lane .art-caption{
+ background:rgba(5,27,43,.86);
+ color:#e9f8ff;
+ padding:9px 12px;border-radius:4px;
+}
+@media(max-width:560px){
+ .cad-brand-logos img{height:66px!important;padding:6px!important}
+}
