@@ -340,3 +340,73 @@ body{background:#f4f2ed}
 @media(max-width:850px){.focus-heading{grid-template-columns:1fr;gap:15px}.focus-cards{grid-template-columns:1fr}.focus-card{min-height:220px}.engineering-focus{padding:78px 7%}.focus-blueprint{display:none}}
 @media(max-width:680px){.brand:after{display:none}.engineering-focus{padding:68px 7%}.focus-heading h2{font-size:2.8rem}.focus-card{min-height:205px}.hero-premium:after{right:-380px}}
 @media(prefers-reduced-motion:reduce){.ticker>div,.hero-premium:after,.focus-icon:after,.reveal{animation:none!important;transition:none!important;opacity:1;transform:none}}
+
+
+/* ===== Graphite engineering atmosphere + refined motion ===== */
+:root{
+  --paper:#e9ebed;
+  --ink:#202a35;
+  --muted:#68727d;
+  --line:#d2d6da;
+  --blue:#315d83;
+  --blue2:#e1e6eb;
+  --navy:#202a34;
+}
+body{background:#e9ebed;color:#202a35}
+.site-header{background:rgba(235,237,239,.9);border-bottom-color:#d2d6da}
+.hero-premium{background:linear-gradient(135deg,#eceeef 0%,#e1e4e7 55%,#eaeced 100%)}
+.hero-visual,.hero-portrait-panel{background:linear-gradient(145deg,#d9dde0,#eef0f1 58%,#d5dade);border-color:#c8cdd1}
+.portrait-frame{background:linear-gradient(145deg,#d2d7db,#f0f1f2)}
+.ticker{background:#252f39;color:#e0e5e9}
+.engineering-focus,.experience-section,.skills-section{background:#dfe2e4}
+.about-section,.projects-section,.education-section,.certification-section{background:#e9ebed}
+.experience-card,.project-card,.cert-card{background:#f4f5f6;border-color:#d1d5d9}
+.project-art{background-color:#dce0e3}
+.art-lane{background:linear-gradient(140deg,#dce1e5,#cbd2d8)}
+.art-trolley{background:#dfe3e6}
+.art-solar{background:#d9e0e4}
+.art-charge{background:#e1e4e7}
+.tag-list span{background:#e3e6e8;color:#4e5b67}
+.skills-list{border-color:#cbd0d4}
+.skills-list>div{border-color:#cbd0d4}
+.education-list,.education-list article{border-color:#cbd0d4}
+.contact-section{background:#252f39}
+footer{background:#e9ebed}
+
+/* Fine technical grid, like a quiet CAD drawing sheet */
+.hero-premium:before,.engineering-focus:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+ background-image:linear-gradient(rgba(72,91,108,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(72,91,108,.11) 1px,transparent 1px);
+ background-size:36px 36px;
+ mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent);
+}
+.hero-premium{isolation:isolate}
+.hero-premium:before{z-index:-1}
+.engineering-focus{position:relative;isolation:isolate}
+.engineering-focus:before{z-index:-1;opacity:.38}
+.hero-visual:after{
+ content:"";position:absolute;z-index:2;left:0;right:0;top:-35%;height:30%;
+ background:linear-gradient(180deg,transparent,rgba(255,255,255,.48),transparent);
+ animation:cadScan 7s ease-in-out infinite;pointer-events:none
+}
+.portrait-frame{position:relative;overflow:hidden}
+.portrait-frame:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);
+ transform:translateX(-120%);animation:portraitSweep 8s ease-in-out infinite
+}
+.focus-card{background:rgba(244,246,247,.84);border-color:#cbd1d5;backdrop-filter:blur(5px)}
+.focus-card:before{background:linear-gradient(110deg,transparent,rgba(255,255,255,.7),transparent)}
+.focus-icon{filter:grayscale(.22)}
+.orbit-one{border-color:#aeb9c2}
+.orbit-two{border-color:#aab5bf}
+.vehicle-shape{filter:drop-shadow(0 18px 12px rgba(30,43,54,.16))}
+.project-card:hover{box-shadow:0 22px 45px rgba(34,47,59,.13)}
+.ticker>div{display:inline-block;min-width:max-content;animation:tickerLoop 28s linear infinite}
+.ticker:hover>div{animation-play-state:paused}
+@keyframes cadScan{0%,12%{top:-35%;opacity:0}22%{opacity:.9}65%{opacity:.6}88%,100%{top:115%;opacity:0}}
+@keyframes portraitSweep{0%,25%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+@keyframes tickerLoop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual:after,.portrait-frame:after,.ticker>div{animation:none!important}
+}
