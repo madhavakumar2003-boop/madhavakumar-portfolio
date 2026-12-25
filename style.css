@@ -1234,3 +1234,22 @@ img,svg,video{max-width:100%}
 @media(max-width:390px){
  .cad-brand-logos img{height:64px!important;padding:4px!important}
 }
+
+
+/* Final asset review: let the uploaded project photographs remain unobstructed. */
+.art-digital .motor-ring,.art-digital .data-bars,
+.art-lane .road{display:none!important}
+.art-digital .project-visual-img,
+.art-lane .project-visual-img{
+ z-index:1!important;opacity:1!important;filter:none!important;
+ object-fit:cover!important;
+}
+.art-digital .project-visual-img{object-position:center!important}
+.art-lane .project-visual-img{object-position:center 52%!important}
+.project-art .art-caption,.project-art .art-code{
+ z-index:3!important;
+}
+@media(max-width:680px){
+ .project-art,.project-feature .project-art{height:230px!important;min-height:230px!important}
+ .project-visual-img{object-fit:cover!important}
+}
