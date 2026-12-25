@@ -974,3 +974,14 @@ body:after{
  body:after{right:26px;opacity:.28}
  .scroll-gear{width:54px!important;right:4px!important;opacity:.9!important}
 }
+
+
+/* Keep the draggable gear below the sticky navigation at all times. */
+.scroll-gear{
+ position:fixed!important;top:0!important;
+ transform:translate3d(0,var(--gear-y,100px),0)!important;
+ z-index:19!important;
+}
+@media(max-width:680px){
+ .scroll-gear{right:5px!important;width:48px!important}
+}
