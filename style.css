@@ -102,3 +102,44 @@ body{overflow-x:hidden}
 .hero-scroll-cue span{height:32px;width:1px;background:#7da6d9;display:inline-block}
 @media(max-width:900px){.hero-premium{gap:4%;padding-left:7%;padding-right:7%}.hero-premium h1{font-size:clamp(3.5rem,8vw,5.5rem)}.hero-portrait-panel{height:460px}.portrait-side-note{display:none}}
 @media(max-width:680px){.hero-premium{padding-top:62px;padding-bottom:85px;gap:35px}.hero-kicker{margin-top:30px}.hero-premium h1{font-size:clamp(3.45rem,14vw,5rem)}.hero-portrait-panel{width:100%;height:390px;overflow:hidden}.portrait-frame{inset:48px 22px 0}.portrait-stamp{left:-8px;bottom:25px;font-size:.5rem;padding:12px}.hero-premium .hero-meta div{padding:0 10px}.hero-premium .hero-meta small{white-space:normal;font-size:.55rem}.hero-scroll-cue{left:7%;bottom:20px}.portrait-topline{left:15px;right:15px;font-size:.49rem}}
+
+/* ===== Exclusive executive / automotive atelier theme ===== */
+:root{--ink:#111d2b;--blue:#4d8fe8;--copper:#c98b61;--muted:#718096}
+body{background:#f6f7f9;color:#152337}
+.site-header{background:rgba(249,250,252,.91);backdrop-filter:blur(18px);border-bottom:1px solid rgba(27,47,70,.09)}
+.hero-premium{background:linear-gradient(125deg,#f7f8fa 0%,#edf1f5 54%,#e5ebf2 100%);min-height:820px}
+.hero-premium:before{opacity:.26;background-size:42px 42px;mask-image:linear-gradient(90deg,transparent 0%,black 50%,transparent 100%)}
+.hero-premium:after{content:"";position:absolute;width:640px;height:640px;right:8%;top:9%;border-radius:50%;border:1px solid rgba(48,88,133,.12);box-shadow:0 0 0 42px rgba(48,88,133,.025),0 0 0 84px rgba(48,88,133,.02);pointer-events:none}
+.hero-premium .eyebrow{color:#3e638f;letter-spacing:.19em}
+.hero-premium .hero-kicker{color:#8a6a52;letter-spacing:.22em;font-size:.62rem}
+.hero-premium .hero-name{font-size:clamp(4rem,7.5vw,7.4rem);line-height:.91;letter-spacing:-.09em;color:#111e2e;margin:0 0 18px;font-weight:800}
+.hero-premium .hero-name span{background:linear-gradient(100deg,#315e91,#6594c5 72%,#9bb4cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-premium .hero-name .hero-period{font-style:normal;color:#c98b61;-webkit-text-fill-color:#c98b61}
+.hero-role{font-size:.69rem;font-weight:800;letter-spacing:.15em;color:#5e7188;margin:0 0 27px}
+.hero-role b{color:#c98b61;margin:0 7px}
+.hero-premium .hero-intro{max-width:505px;color:#5f6e80}
+.hero-premium .button.primary{background:linear-gradient(120deg,#172a40,#2e527a);box-shadow:0 12px 28px rgba(22,43,67,.2);border:1px solid rgba(255,255,255,.16)}
+.hero-premium .button.primary:hover{background:linear-gradient(120deg,#23476d,#477eb7);box-shadow:0 17px 34px rgba(22,43,67,.26)}
+.hero-premium .outline-button{border:1px solid #c8d1dc;background:rgba(255,255,255,.65);color:#23374d}
+.hero-premium .outline-button:hover{background:#fff;border-color:#9eafc3}
+.hero-premium .hero-meta{border-color:#cbd4df}
+.hero-premium .hero-meta div{border-color:#cbd4df}
+.hero-premium .hero-meta strong{color:#1a2b40}
+.hero-premium .hero-meta small{color:#7b8999}
+.hero-portrait-panel{background:linear-gradient(150deg,#182b40 0%,#294a6d 55%,#9aabbc 100%);border:1px solid rgba(255,255,255,.65);box-shadow:0 35px 85px rgba(24,43,65,.2);border-radius:4px;transform:translateY(8px)}
+.hero-portrait-panel:before{background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 48%)}
+.portrait-frame{inset:58px 36px 0;background:linear-gradient(180deg,#dce2e8,#a6b3c0);border:1px solid rgba(255,255,255,.22)}
+.hero-portrait-panel .profile-photo{object-position:center 17%;filter:contrast(1.04) saturate(.94)}
+.portrait-topline{color:#e1eaf4}
+.portrait-stamp{background:#f7f8fa;color:#25384d;border-left:3px solid #c98b61;box-shadow:0 18px 40px rgba(6,18,32,.24)}
+.portrait-index{font-size:1.7rem;letter-spacing:-.1em}
+.portrait-side-note{color:#d0dbe7}
+.hero-scroll-cue{color:#78899d}
+.hero-scroll-cue span{background:#c98b61}
+.section{position:relative}
+.project-card{border:1px solid #e0e5eb;background:linear-gradient(145deg,#fff,#f8fafc);box-shadow:0 10px 35px rgba(20,38,60,.035)}
+.project-card:hover{border-color:#c3d0de;box-shadow:0 24px 52px rgba(20,38,60,.12)}
+.contact-section{background:linear-gradient(125deg,#101c2a,#1c3550 65%,#284b70)}
+.contact-section:before,.contact-section:after{border-color:rgba(205,225,246,.16)}
+.button:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #d29a70;outline-offset:4px}
+@media(max-width:680px){.hero-premium{min-height:auto}.hero-premium .hero-name{font-size:clamp(3.7rem,15vw,5.2rem)}.hero-role{font-size:.58rem;line-height:1.8}.hero-portrait-panel{transform:none}}
