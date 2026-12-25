@@ -1441,3 +1441,21 @@ img,svg,video{max-width:100%}
     transition:none!important;transform:none!important;filter:none!important
   }
 }
+
+
+/* Compact academic qualification beside the hero name. */
+.hero-premium .hero-name .hero-degree{
+  display:inline-block;vertical-align:middle;margin-left:clamp(12px,2vw,24px);
+  position:relative;top:-.16em;
+  font:800 clamp(.72rem,1.15vw,1rem)/1.2 "DM Sans",sans-serif;
+  letter-spacing:.12em;color:#60758d;
+  -webkit-text-fill-color:#60758d;
+  background:rgba(255,255,255,.72);border:1px solid #cbd7e3;
+  border-radius:3px;padding:10px 12px;white-space:nowrap;
+}
+@media(max-width:680px){
+ .hero-premium .hero-name .hero-degree{font-size:.62rem;padding:7px 8px;margin-left:8px;letter-spacing:.08em;top:-.12em}
+}
+@media(max-width:390px){
+ .hero-premium .hero-name .hero-degree{display:table;margin:10px 0 0 2px;top:0}
+}
