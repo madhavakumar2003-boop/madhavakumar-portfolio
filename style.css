@@ -143,3 +143,24 @@ body{background:#f6f7f9;color:#152337}
 .contact-section:before,.contact-section:after{border-color:rgba(205,225,246,.16)}
 .button:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #d29a70;outline-offset:4px}
 @media(max-width:680px){.hero-premium{min-height:auto}.hero-premium .hero-name{font-size:clamp(3.7rem,15vw,5.2rem)}.hero-role{font-size:.58rem;line-height:1.8}.hero-portrait-panel{transform:none}}
+
+/* Cinematic motion polish */
+.hero-premium:after{animation:haloBreath 8s ease-in-out infinite alternate}
+.hero-premium .hero-name{animation:nameReveal 1s cubic-bezier(.2,.75,.2,1) both}
+.hero-premium .hero-role{animation:nameReveal .9s .16s both}
+.hero-premium .hero-intro{animation:nameReveal .9s .28s both}
+.hero-premium .hero-actions{animation:nameReveal .9s .4s both}
+.hero-premium .hero-meta{animation:nameReveal .9s .52s both}
+.hero-portrait-panel{animation:panelEnter 1.1s .12s cubic-bezier(.2,.75,.2,1) both}
+.hero-portrait-panel:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.17) 45%,transparent 68%);transform:translateX(-130%);animation:portraitSweep 1.7s 1s ease-out both}
+.portrait-frame{transition:filter .5s ease}
+.hero-portrait-panel:hover .portrait-frame{filter:saturate(1.08)}
+.portrait-stamp{animation:stampEnter .8s .85s both}
+.hero-scroll-cue{animation:cueFloat 2.6s ease-in-out infinite}
+@keyframes nameReveal{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes panelEnter{from{opacity:0;transform:translateY(35px) rotate(1.5deg) scale(.97)}to{opacity:1;transform:translateY(8px) rotate(0) scale(1)}}
+@keyframes portraitSweep{to{transform:translateX(130%)}}
+@keyframes stampEnter{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes haloBreath{from{transform:scale(.96);opacity:.6}to{transform:scale(1.04);opacity:1}}
+@keyframes cueFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.hero-premium:after,.hero-premium .hero-name,.hero-premium .hero-role,.hero-premium .hero-intro,.hero-premium .hero-actions,.hero-premium .hero-meta,.hero-portrait-panel,.portrait-stamp,.hero-scroll-cue{animation:none!important}}
