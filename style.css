@@ -1488,3 +1488,29 @@ img,svg,video{max-width:100%}
 @media(max-width:390px){
  .hero-premium .hero-name .hero-degree{display:inline!important;margin:0 0 0 .18em!important}
 }
+
+
+/* Education: institutional identity beside each qualification, without row numbers. */
+.education-list article{
+  grid-template-columns:190px minmax(0,1fr)!important;
+}
+.education-list .edu-details{
+  display:flex;align-items:center;gap:22px;min-width:0;
+}
+.education-logo{
+  display:block;flex:0 0 82px;width:82px;height:68px;
+  object-fit:contain;object-position:center;background:#fff;
+  padding:7px;border:1px solid rgba(65,111,137,.16);
+  border-radius:7px;box-shadow:0 6px 18px rgba(24,62,83,.06);
+}
+.education-list .edu-details>div{min-width:0}
+.education-list .edu-mark{display:none!important}
+@media(max-width:900px){
+  .education-list article{grid-template-columns:145px minmax(0,1fr)!important}
+}
+@media(max-width:680px){
+  .education-list article{grid-template-columns:1fr!important;gap:10px!important}
+  .education-list .edu-details{gap:14px;align-items:flex-start}
+  .education-logo{flex-basis:68px;width:68px;height:62px;padding:5px}
+  .education-list .edu-details h3{font-size:.98rem;line-height:1.45}
+}
