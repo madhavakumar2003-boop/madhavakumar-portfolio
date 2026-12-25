@@ -1071,3 +1071,126 @@ body:after{
  .skills-list>.skill-cad-block>.cad-brand-logos{gap:7px!important}
  .skills-list>.skill-cad-block>.cad-brand-logos img{height:66px!important}
 }
+
+
+/* Mobile-first refinement: spacing, readable type, cards and touch targets. */
+html{scroll-padding-top:82px}
+body{overflow-x:hidden}
+img,svg,video{max-width:100%}
+@media(max-width:680px){
+  .site-header{
+    height:64px!important;padding:0 5%!important;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-size:1.35rem!important;letter-spacing:-.07em}
+  .menu-toggle{
+    display:grid!important;place-items:center;width:44px;height:44px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;
+    color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;
+  }
+  .nav{
+    top:63px!important;left:0!important;right:0!important;
+    padding:16px 6% 22px!important;gap:0!important;
+    background:rgba(250,252,253,.98)!important;
+    box-shadow:0 16px 28px rgba(20,45,60,.12);
+    max-height:calc(100dvh - 70px);overflow-y:auto;
+    z-index:100!important;
+  }
+  .nav a{width:100%;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav .nav-contact{margin-top:12px;padding:13px 15px;border:1px solid var(--line);border-radius:8px;width:auto}
+  .hero-premium{
+    padding:54px 6% 64px!important;gap:28px!important;
+    display:flex!important;flex-direction:column!important;
+    min-height:0!important;
+  }
+  .hero-copy{width:100%;min-width:0}
+  .eyebrow{font-size:.62rem;letter-spacing:.12em;line-height:1.7;flex-wrap:wrap}
+  .hero-kicker{font-size:.59rem;letter-spacing:.13em;line-height:1.8;margin:20px 0 12px}
+  .hero-premium .hero-name,.hero-premium h1{
+    font-size:clamp(3rem,13.5vw,4.5rem)!important;
+    line-height:.98!important;letter-spacing:-.075em!important;
+    overflow-wrap:anywhere;max-width:100%;
+  }
+  .hero-name-main{white-space:normal}
+  .hero-role{font-size:.59rem!important;letter-spacing:.08em;line-height:1.9!important}
+  .hero-intro{font-size:.96rem!important;line-height:1.8!important;max-width:38rem}
+  .hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:11px!important}
+  .hero-actions .button{width:100%;min-height:50px;justify-content:space-between;padding:14px 17px}
+  .hero-meta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:28px}
+  .hero-premium .hero-meta div{padding:0 9px!important;min-width:0}
+  .hero-premium .hero-meta div:first-child{padding-left:0!important}
+  .hero-meta strong{font-size:.9rem}
+  .hero-meta small{font-size:.57rem!important;line-height:1.5;white-space:normal}
+  .hero-portrait-panel{width:100%!important;height:clamp(300px,95vw,410px)!important;margin:0!important}
+  .portrait-frame{inset:42px 16px 0!important}
+  .profile-photo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 28%}
+  .portrait-topline{font-size:.48rem!important;letter-spacing:.1em}
+  .portrait-stamp{left:0!important;right:12px!important;bottom:20px!important;
+    width:max-content;max-width:calc(100% - 12px);font-size:.48rem!important;
+    padding:11px 12px!important;white-space:normal}
+  .portrait-index{font-size:1.4rem!important}
+  .portrait-side-note{display:none!important}
+  .hero-scroll-cue{display:none!important}
+  .hero-spec-panel{position:relative!important;left:auto!important;right:auto!important;
+    bottom:auto!important;width:100%!important;margin:0!important;padding:17px!important}
+  .spec-panel-heading{font-size:.53rem!important;letter-spacing:.12em;gap:8px}
+  .spec-metrics{display:grid!important;grid-template-columns:1fr 1fr!important}
+  .spec-metric{padding:13px 9px!important;min-width:0}
+  .spec-metric strong{font-size:1.45rem!important}
+  .spec-metric small{font-size:.55rem!important;line-height:1.5;white-space:normal}
+  .ticker{overflow:hidden}
+  .ticker>div{gap:24px;white-space:nowrap}
+  .engineering-focus,.section{padding:66px 6%!important}
+  .focus-heading h2,.section h2{font-size:clamp(2.2rem,10vw,3.2rem)!important;line-height:1.08!important;letter-spacing:-.055em}
+  .focus-heading{display:block!important}
+  .focus-heading p{font-size:.9rem;line-height:1.7}
+  .focus-cards{grid-template-columns:1fr!important;gap:12px!important}
+  .focus-card{min-height:0!important;padding:22px!important}
+  .about-grid{grid-template-columns:1fr!important;gap:22px!important}
+  .about-grid p{font-size:.95rem;line-height:1.8}
+  .experience-card{grid-template-columns:1fr!important;padding:21px!important;gap:10px!important}
+  .experience-card h3{font-size:1.1rem}
+  .project-grid{grid-template-columns:1fr!important;gap:16px!important}
+  .project-card,.project-feature{min-width:0!important}
+  .project-art,.project-feature .project-art{min-height:210px!important}
+  .project-info{padding:20px!important}
+  .project-info h3{font-size:1.15rem;line-height:1.35}
+  .project-info p{font-size:.9rem;line-height:1.7}
+  .skills-grid{grid-template-columns:1fr!important;gap:25px!important}
+  .skills-list>div{grid-template-columns:27px minmax(0,1fr)!important;column-gap:9px!important;padding:17px 0!important}
+  .skills-list strong{font-size:.98rem!important}
+  .skills-list p,.skills-list small{font-size:.78rem!important;line-height:1.65}
+  .skills-list>.skill-cad-block>.cad-brand-logos{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important
+  }
+  .skills-list>.skill-cad-block>.cad-brand-logos img{
+    height:65px!important;padding:5px!important;border-radius:7px!important
+  }
+  .certification-layout{grid-template-columns:1fr!important;gap:24px!important}
+  .cert-card{min-width:0;padding:21px!important}
+  .cert-standard-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .education-list article{grid-template-columns:minmax(0,1fr) 22px!important;gap:8px!important;padding:19px 0!important}
+  .education-list article h3{font-size:1.02rem}
+  .education-list article p{font-size:.84rem;line-height:1.65}
+  .training-note{font-size:.82rem;line-height:1.7}
+  .contact-section{padding:65px 6% 24px!important}
+  .contact-section h2{font-size:clamp(2.8rem,12vw,4.2rem)!important;line-height:1.03}
+  .contact-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-bottom:42px!important}
+  .contact-actions .button{width:100%;justify-content:space-between}
+  .contact-foot,footer{font-size:.72rem!important;line-height:1.7}
+  .scroll-gear{width:48px!important;right:3px!important;opacity:.72!important}
+  .section-kicker{font-size:.61rem;letter-spacing:.14em}
+}
+@media(max-width:390px){
+  .hero-premium{padding-left:5%!important;padding-right:5%!important}
+  .hero-premium .hero-name,.hero-premium h1{font-size:clamp(2.75rem,12.8vw,3.5rem)!important}
+  .hero-meta strong{font-size:.8rem}
+  .hero-meta small{font-size:.52rem!important}
+  .spec-metrics{grid-template-columns:1fr!important}
+  .spec-metric{padding:12px 5px!important}
+  .skills-list>.skill-cad-block>.cad-brand-logos img{height:56px!important;padding:3px!important}
+  .portrait-stamp{font-size:.43rem!important}
+}
+@media(hover:none){
+  .project-card:hover,.focus-card:hover{transform:none!important}
+}
