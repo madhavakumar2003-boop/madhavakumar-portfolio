@@ -44,25 +44,49 @@ window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
 
-// A decorative gear rolls down the right edge in sync with page scrolling.
+
+// Drag the mechanical gear vertically to navigate the page.
 const scrollGear = document.querySelector(".scroll-gear");
 if (scrollGear && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let gearFrame = 0;
-  const updateScrollGear = () => {
-    if (gearFrame) return;
-    gearFrame = requestAnimationFrame(() => {
-      gearFrame = 0;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const gearHeight = scrollGear.getBoundingClientRect().height || 120;
-      const travel = Math.max(0, window.innerHeight - gearHeight - 28);
-      const y = 14 + progress * travel;
-      const rotation = (window.scrollY / 3.2) % 360;
-      scrollGear.style.setProperty("--gear-y", y + "px");
-      scrollGear.style.setProperty("--gear-turn", rotation + "deg");
-    });
+  let dragging = false;
+  let pointerOffset = 0;
+  let currentY = Math.max(16, (window.innerHeight - scrollGear.offsetHeight) / 2);
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const setGearY = (y) => {
+    const gearHeight = scrollGear.getBoundingClientRect().height || 110;
+    const travel = Math.max(1, window.innerHeight - gearHeight - 28);
+    currentY = clamp(y, 14, travel + 14);
+    scrollGear.style.setProperty("--gear-y", currentY + "px");
   };
-  window.addEventListener("scroll", updateScrollGear, { passive: true });
-  window.addEventListener("resize", updateScrollGear);
-  updateScrollGear();
+  const navigateFromGear = () => {
+    const gearHeight = scrollGear.getBoundingClientRect().height || 110;
+    const travel = Math.max(1, window.innerHeight - gearHeight - 28);
+    const progress = clamp((currentY - 14) / travel, 0, 1);
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({ top: progress * maxScroll, behavior: "auto" });
+    scrollGear.style.setProperty("--gear-turn", (progress * 1080) + "deg");
+  };
+  setGearY(currentY);
+  scrollGear.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    pointerOffset = event.clientY - currentY;
+    scrollGear.classList.add("is-dragging");
+    scrollGear.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  scrollGear.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    setGearY(event.clientY - pointerOffset);
+    navigateFromGear();
+  });
+  const stopDragging = () => {
+    dragging = false;
+    scrollGear.classList.remove("is-dragging");
+  };
+  scrollGear.addEventListener("pointerup", stopDragging);
+  scrollGear.addEventListener("pointercancel", stopDragging);
+  window.addEventListener("resize", () => {
+    setGearY(currentY);
+    navigateFromGear();
+  });
 }
