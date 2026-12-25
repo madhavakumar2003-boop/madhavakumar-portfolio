@@ -42,3 +42,27 @@ const header = document.querySelector(".site-header");
 const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 12);
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
+
+
+// A decorative gear rolls down the right edge in sync with page scrolling.
+const scrollGear = document.querySelector(".scroll-gear");
+if (scrollGear && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let gearFrame = 0;
+  const updateScrollGear = () => {
+    if (gearFrame) return;
+    gearFrame = requestAnimationFrame(() => {
+      gearFrame = 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const gearHeight = scrollGear.getBoundingClientRect().height || 120;
+      const travel = Math.max(0, window.innerHeight - gearHeight - 28);
+      const y = 14 + progress * travel;
+      const rotation = (window.scrollY / 3.2) % 360;
+      scrollGear.style.setProperty("--gear-y", y + "px");
+      scrollGear.style.setProperty("--gear-turn", rotation + "deg");
+    });
+  };
+  window.addEventListener("scroll", updateScrollGear, { passive: true });
+  window.addEventListener("resize", updateScrollGear);
+  updateScrollGear();
+}
