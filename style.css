@@ -1380,3 +1380,19 @@ img,svg,video{max-width:100%}
  .certificate-preview{aspect-ratio:4/3}
  .certificate-meta{padding:14px}
 }
+
+
+/* Engineering focus cards: display the user's uploaded category visuals. */
+.focus-card{padding-top:0!important}
+.focus-card-image{
+ display:block!important;width:calc(100% + 50px)!important;height:158px!important;
+ max-width:none!important;object-fit:cover!important;object-position:center!important;
+ margin:0 -25px 22px!important;border:0!important;border-bottom:1px solid rgba(215,226,235,.16)!important;
+ opacity:1!important;filter:none!important;position:relative!important;z-index:1!important;
+}
+.focus-card .focus-number{z-index:3!important;top:14px!important;right:14px!important;
+ padding:7px 9px!important;background:rgba(10,27,42,.78)!important;color:#fff!important}
+.focus-card h3,.focus-card p,.focus-card .focus-foot{position:relative;z-index:2}
+@media(max-width:680px){
+ .focus-card-image{height:190px!important}
+}
