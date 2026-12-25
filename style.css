@@ -932,3 +932,45 @@ main>section{scroll-margin-top:88px}
 .scroll-gear:hover svg{filter:drop-shadow(0 0 8px rgba(15,166,211,.34))}
 .scroll-gear span{background:rgba(248,252,253,.88);padding:5px 4px;border-radius:3px}
 @media(max-width:680px){.scroll-gear{width:58px!important;opacity:.88!important;right:5px!important}}
+
+
+/* ===== HD blueprint background: vector artwork stays sharp at every zoom ===== */
+.hero-premium{
+ background-color:#f7fafc!important;
+ background-image:
+  linear-gradient(90deg,rgba(250,252,254,.88) 0%,rgba(250,252,254,.82) 46%,rgba(250,252,254,.5) 72%,rgba(250,252,254,.22) 100%),
+  url("assets/engineering-blueprint.svg?v=20261225-hd")!important;
+ background-size:cover,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+body{background-color:#f4f8fb!important}
+.hero-premium .hero-copy{position:relative;z-index:12}
+.hero-premium .hero-visual{position:relative;z-index:10}
+.hero-premium .hero-spec-panel{position:relative;z-index:11}
+body:after{
+ content:"";position:fixed;z-index:18;pointer-events:none;
+ right:clamp(44px,5vw,76px);top:9vh;height:82vh;width:3px;
+ border-radius:8px;
+ background:linear-gradient(180deg,transparent,#7bc8e5 12%,#168ebc 50%,#7bc8e5 88%,transparent);
+ opacity:.45;box-shadow:0 0 12px rgba(28,151,197,.2);
+}
+.scroll-gear{
+ pointer-events:auto!important;touch-action:none!important;
+ cursor:grab!important;user-select:none;-webkit-user-select:none;
+ opacity:.96!important;z-index:121!important;
+ outline:none;transition:filter .18s ease,opacity .18s ease;
+}
+.scroll-gear:focus-visible{filter:drop-shadow(0 0 10px rgba(0,153,211,.65))}
+.scroll-gear.is-dragging{cursor:grabbing!important;filter:drop-shadow(0 12px 22px rgba(0,139,190,.34))}
+.scroll-gear svg{transition:filter .18s ease}
+.scroll-gear:hover svg{filter:drop-shadow(0 0 9px rgba(15,166,211,.42))}
+.scroll-gear span{
+ color:#345d70!important;background:rgba(248,252,253,.94);
+ border:1px solid rgba(77,150,181,.25);padding:5px 6px;border-radius:3px;
+ box-shadow:0 4px 14px rgba(35,85,108,.08)
+}
+@media(max-width:680px){
+ body:after{right:26px;opacity:.28}
+ .scroll-gear{width:54px!important;right:4px!important;opacity:.9!important}
+}
