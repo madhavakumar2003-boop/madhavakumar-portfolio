@@ -90,3 +90,21 @@ if (scrollGear && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     navigateFromGear();
   });
 }
+
+
+// Keyboard-accessible gear navigation: use Up/Down or Page Up/Page Down.
+if (scrollGear) {
+  scrollGear.addEventListener("keydown", (event) => {
+    if (!["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"].includes(event.key)) return;
+    event.preventDefault();
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let next = window.scrollY;
+    if (event.key === "ArrowUp") next -= 90;
+    if (event.key === "ArrowDown") next += 90;
+    if (event.key === "PageUp") next -= window.innerHeight * 0.8;
+    if (event.key === "PageDown") next += window.innerHeight * 0.8;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = maxScroll;
+    window.scrollTo({top: Math.max(0,Math.min(maxScroll,next)),behavior:"smooth"});
+  });
+}
