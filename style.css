@@ -236,3 +236,9 @@ body{background:#f6f3ee;color:#182536}.site-header{height:78px;background:rgba(2
 .hero-premium .hero-name,.hero-premium .hero-role,.hero-premium .hero-intro,.hero-premium .hero-actions,.hero-premium .hero-meta{animation:none !important;opacity:1 !important;transform:none !important}
 @media(max-width:900px){.hero-premium{background:linear-gradient(125deg,#f8f6f1,#e9edf0) !important}}
 @media(prefers-reduced-motion:reduce){.hero-premium *{animation:none!important;transition:none!important}}
+
+/* Employer identity in experience timeline */
+.company-brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:10px 0 16px}
+.company-brand .company{margin:0;font-weight:700;color:#263b50}
+.company-logo{display:block;width:clamp(150px,20vw,220px);height:auto;max-height:62px;object-fit:contain;object-position:left center;background:#fff;padding:5px 8px;border:1px solid #e5e8eb;border-radius:5px;box-shadow:0 5px 16px rgba(25,46,66,.07)}
+@media(max-width:600px){.company-brand{gap:10px}.company-logo{width:170px}}
