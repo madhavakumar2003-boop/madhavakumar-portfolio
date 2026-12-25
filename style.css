@@ -1294,3 +1294,25 @@ img,svg,video{max-width:100%}
  .project-feature .project-art,.project-art{height:220px!important;min-height:220px!important}
  .project-art .project-visual-img{object-fit:cover!important}
 }
+
+
+/* FINAL PROJECT PHOTO OVERRIDES */
+.project-art{position:relative!important;overflow:hidden!important;isolation:isolate!important;background:#eaf0f3!important}
+.project-art::after{display:none!important}
+.project-art .project-visual-img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:center!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ transform:none!important;z-index:1!important
+}
+.art-digital .project-visual-img{object-position:center center!important}
+.art-lane .project-visual-img{object-position:center center!important}
+.project-art .art-caption{z-index:4!important;top:15px!important;left:15px!important;padding:8px 11px!important;border-radius:3px!important;background:rgba(8,25,39,.78)!important;color:#fff!important;text-shadow:none!important}
+.project-art .art-code{z-index:4!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+.art-digital .motor-ring,.art-digital .data-bars,.art-lane .road{display:none!important}
+.project-feature .project-art{min-height:330px!important}
+@media(max-width:680px){
+ .project-art,.project-feature .project-art{height:230px!important;min-height:230px!important}
+ .project-art .project-visual-img{object-fit:cover!important}
+}
