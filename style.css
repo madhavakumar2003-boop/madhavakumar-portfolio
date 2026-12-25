@@ -164,3 +164,26 @@ body{background:#f6f7f9;color:#152337}
 @keyframes haloBreath{from{transform:scale(.96);opacity:.6}to{transform:scale(1.04);opacity:1}}
 @keyframes cueFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.hero-premium:after,.hero-premium .hero-name,.hero-premium .hero-role,.hero-premium .hero-intro,.hero-premium .hero-actions,.hero-premium .hero-meta,.hero-portrait-panel,.portrait-stamp,.hero-scroll-cue{animation:none!important}}
+
+/* Professional certification showcase */
+.certification-section{background:linear-gradient(135deg,#f0f3f6 0%,#f8f9fb 52%,#e9eef3 100%);overflow:hidden}
+.certification-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:8%;align-items:center}
+.cert-overline{font-size:.62rem;letter-spacing:.19em;font-weight:800;color:#b18a50;margin:0 0 18px}
+.certification-heading h2{font-size:clamp(2.5rem,4.6vw,4.3rem);line-height:1.03;letter-spacing:-.075em;margin:0 0 20px;color:#172638}
+.certification-heading h2 span{color:#577ca5}
+.certification-heading .muted{max-width:370px;line-height:1.8}
+.cert-provider{margin-top:30px;padding-top:18px;border-top:1px solid #d3dbe3;color:#506276;font-size:.8rem;font-weight:700}
+.cert-provider span{color:#c19a5b;padding:0 5px}
+.cert-card{position:relative;padding:30px 34px 24px;background:linear-gradient(145deg,#fff 0%,#fbfaf6 100%);border:1px solid #e0d5bd;box-shadow:0 24px 60px rgba(36,49,65,.1);border-radius:5px;overflow:hidden}
+.cert-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(184,151,91,.25);pointer-events:none}
+.cert-card:after{content:"";position:absolute;width:260px;height:260px;right:-120px;top:-130px;border-radius:50%;border:1px solid rgba(185,151,88,.18);box-shadow:0 0 0 24px rgba(185,151,88,.035),0 0 0 48px rgba(185,151,88,.025);pointer-events:none}
+.cert-card-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8b7959;font-size:.57rem;font-weight:800;letter-spacing:.15em}
+.cert-seal{display:grid;place-items:center;width:42px;height:42px;border:1px solid #c4a56d;border-radius:50%;font-size:1.3rem;color:#b48e4c;background:linear-gradient(145deg,#fff9e8,#e7d4a8)}
+.cert-label{position:relative;z-index:1;text-align:center;margin:28px 0 8px;font:500 clamp(1.3rem,2.4vw,2rem) Georgia,serif;letter-spacing:.08em;color:#27313c}
+.cert-card h3{position:relative;z-index:1;text-align:center;font-size:1.5rem;letter-spacing:-.04em;color:#263b52;margin:0}
+.cert-subtitle{text-align:center;color:#a08049;font-size:.72rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;margin:8px 0 26px}
+.cert-standard-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cert-standard-grid span{padding:11px 12px;background:#f3f0e8;border:1px solid #e7decb;color:#66583e;font-size:.75rem;font-weight:700;text-align:center;letter-spacing:.035em}
+.cert-standard-grid span:last-child{grid-column:1/-1}
+.cert-card-footer{position:relative;z-index:1;display:flex;justify-content:space-between;border-top:1px solid #dfd4bd;margin-top:26px;padding-top:15px;color:#8d7954;font-size:.59rem;font-weight:800;letter-spacing:.13em}
+@media(max-width:760px){.certification-layout{grid-template-columns:1fr;gap:30px}.cert-card{padding:25px 20px}.cert-card-top{font-size:.48rem}.cert-standard-grid span{font-size:.68rem}}
