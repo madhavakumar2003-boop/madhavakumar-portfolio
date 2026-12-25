@@ -848,3 +848,38 @@ main>section{scroll-margin-top:88px}
 @media(max-width:680px){
  .hero-premium .hero-name{font-size:clamp(3.6rem,14vw,5rem)!important;line-height:.98!important}
 }
+
+
+/* ===== Final typography and portrait label alignment ===== */
+.hero-premium .hero-name{
+ color:#172630!important;-webkit-text-fill-color:#172630!important;
+ font-size:clamp(3.4rem,6.1vw,6.1rem)!important;
+ line-height:.98!important;letter-spacing:-.075em!important;
+ white-space:normal!important;overflow:visible!important;
+}
+.hero-premium .hero-name .hero-name-main{
+ display:inline-block!important;
+ color:#172630!important;-webkit-text-fill-color:#172630!important;
+ background:none!important;-webkit-background-clip:border-box!important;
+ opacity:1!important;visibility:visible!important;
+}
+.hero-premium .hero-name .hero-name-initials{
+ display:inline-block!important;
+ background:linear-gradient(100deg,#079bcf 0%,#4c879b 70%,#b68a58 100%)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.hero-premium .hero-name .hero-period{color:#b68a58!important;-webkit-text-fill-color:#b68a58!important}
+.hero-premium .hero-copy{max-width:720px!important}
+.hero-premium .portrait-stamp{
+ left:50%!important;bottom:30px!important;
+ transform:translateX(-50%)!important;
+ width:max-content!important;max-width:calc(100% - 36px)!important;
+ white-space:normal!important;text-align:center!important;
+ border-radius:3px!important;
+}
+.hero-premium .portrait-side-note{right:7px!important}
+@media(max-width:680px){
+ .hero-premium .hero-name{font-size:clamp(3.2rem,12vw,4.7rem)!important}
+ .hero-premium .portrait-stamp{bottom:22px!important}
+}
