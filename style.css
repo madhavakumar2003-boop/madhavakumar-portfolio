@@ -607,3 +607,25 @@ footer a{color:#26baf0!important}
 @media(prefers-reduced-motion:reduce){
  .hero-premium:after,.spec-live i,.spec-track i,.spec-wave i{animation:none!important}
 }
+
+
+/* ===== Uploaded precision-engineering artwork: subtle editorial backdrop ===== */
+.about-section{
+ background-color:#121b22!important;
+ background-image:
+   linear-gradient(90deg,rgba(18,27,34,.98) 0%,rgba(18,27,34,.94) 42%,rgba(18,27,34,.72) 100%),
+   url("assets/engineering-tech-bg.webp")!important;
+ background-repeat:no-repeat!important;
+ background-position:center center,right 44%!important;
+ background-size:cover, min(58%,680px) auto!important;
+}
+.about-section .about-grid,.about-section .section-inner{position:relative;z-index:1}
+.about-section:after{
+ content:"";position:absolute;right:0;top:0;bottom:0;width:48%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(15,169,222,.06));
+}
+.nav-contact{color:#081720!important}
+.nav-contact span{color:#087fae!important}
+@media(max-width:760px){
+ .about-section{background-image:linear-gradient(180deg,rgba(18,27,34,.88),rgba(18,27,34,.97)),url("assets/engineering-tech-bg.webp")!important;background-position:center,right center!important;background-size:cover,cover!important}
+}
