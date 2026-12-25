@@ -1514,3 +1514,29 @@ img,svg,video{max-width:100%}
   .education-logo{flex-basis:68px;width:68px;height:62px;padding:5px}
   .education-list .edu-details h3{font-size:.98rem;line-height:1.45}
 }
+
+
+/* Hero refinement: keep the full name on one line and reduce portrait footprint. */
+.hero-premium .hero-name{
+  white-space:nowrap!important;
+  font-size:clamp(3.15rem,5.6vw,5.25rem)!important;
+  line-height:1.02!important;
+  letter-spacing:-.075em!important;
+}
+.hero-premium .hero-name .hero-name-main,
+.hero-premium .hero-name .hero-name-initials{display:inline!important;white-space:nowrap!important}
+.hero-premium .hero-name .hero-degree{white-space:nowrap!important}
+.hero-portrait-panel{height:455px!important}
+.hero-premium .portrait-frame{inset:54px 30px 0!important}
+@media(max-width:900px){
+  .hero-premium .hero-name{font-size:clamp(2.9rem,6.1vw,4.4rem)!important}
+  .hero-portrait-panel{height:410px!important}
+}
+@media(max-width:680px){
+  .hero-premium .hero-name{font-size:clamp(2rem,8.4vw,3.05rem)!important;letter-spacing:-.08em!important}
+  .hero-portrait-panel{height:340px!important;max-width:430px!important;margin-inline:auto!important}
+  .hero-premium .portrait-frame{inset:46px 18px 0!important}
+}
+@media(max-width:370px){
+  .hero-premium .hero-name{font-size:clamp(1.78rem,8vw,2rem)!important}
+}
