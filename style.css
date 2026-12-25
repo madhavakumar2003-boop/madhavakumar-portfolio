@@ -242,3 +242,24 @@ body{background:#f6f3ee;color:#182536}.site-header{height:78px;background:rgba(2
 .company-brand .company{margin:0;font-weight:700;color:#263b50}
 .company-logo{display:block;width:clamp(150px,20vw,220px);height:auto;max-height:62px;object-fit:contain;object-position:left center;background:#fff;padding:5px 8px;border:1px solid #e5e8eb;border-radius:5px;box-shadow:0 5px 16px rgba(25,46,66,.07)}
 @media(max-width:600px){.company-brand{gap:10px}.company-logo{width:170px}}
+
+
+/* Capabilities layout fix: keep supporting detail aligned with its category */
+.skills-list>div{
+  grid-template-columns:35px minmax(0,1fr);
+  align-items:start;
+}
+.skills-list>div>span{grid-column:1;grid-row:1 / span 3}
+.skills-list>div>strong{grid-column:2;grid-row:1;min-width:0}
+.skills-list>div>p{grid-column:2;grid-row:2;min-width:0;overflow-wrap:normal;word-break:normal}
+.skills-list>div>small{
+  grid-column:2;grid-row:3;display:block;min-width:0;
+  margin-top:5px;color:var(--muted);font-size:.82rem;line-height:1.65;
+  overflow-wrap:normal;word-break:normal;
+}
+.skills-section{padding-top:88px;padding-bottom:105px}
+.skills-section>.section-kicker{margin-bottom:25px}
+@media(max-width:680px){
+  .skills-section{padding-top:72px;padding-bottom:80px}
+  .skills-list>div{grid-template-columns:30px minmax(0,1fr)}
+}
