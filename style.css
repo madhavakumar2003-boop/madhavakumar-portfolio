@@ -263,3 +263,80 @@ body{background:#f6f3ee;color:#182536}.site-header{height:78px;background:rgba(2
   .skills-section{padding-top:72px;padding-bottom:80px}
   .skills-list>div{grid-template-columns:30px minmax(0,1fr)}
 }
+
+
+/* AUTOMOTIVE ENGINEERING SIGNATURE EXPERIENCE */
+:root{--steel:#1b3045;--copper:#bd8d60;--blueprint:#a8c0d4}
+body{background:#f4f2ed}
+.site-header{background:rgba(247,245,240,.9);border-bottom-color:rgba(41,60,78,.13)}
+.brand{letter-spacing:-.09em}
+.brand:after{content:" / ENGINEERING";font:700 .53rem "DM Sans",sans-serif;letter-spacing:.16em;color:#7b8792;margin-left:12px}
+.hero-premium{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 22%,rgba(186,143,97,.17),transparent 28%),radial-gradient(ellipse at 12% 88%,rgba(66,105,139,.12),transparent 34%),linear-gradient(125deg,#f8f6f1 0%,#eef0ef 58%,#e5e9e9 100%)}
+.hero-premium:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:linear-gradient(rgba(43,68,90,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(43,68,90,.055) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,black,transparent 88%)}
+.hero-premium:after{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-190px;top:5%;border:1px solid rgba(43,73,99,.15);border-radius:50%;box-shadow:0 0 0 38px rgba(43,73,99,.035),0 0 0 78px rgba(43,73,99,.025),0 0 0 118px rgba(43,73,99,.018);animation:orbitPulse 10s ease-in-out infinite alternate}
+.hero-copy{position:relative;z-index:2}
+.hero-kicker{display:flex;align-items:center;gap:10px}
+.hero-kicker:before{content:"";display:inline-block;width:26px;height:1px;background:#bd8d60}
+.hero-name{max-width:720px}
+.hero-name span{letter-spacing:-.1em}
+.hero-portrait-panel{border-radius:2px;box-shadow:20px 24px 0 rgba(189,141,96,.13),0 28px 70px rgba(24,43,65,.18);transform:translateY(0)}
+.hero-portrait-panel:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.27);z-index:3;pointer-events:none}
+.portrait-topline{font-family:monospace;letter-spacing:.12em}
+.portrait-stamp{letter-spacing:.08em}
+.hero-meta strong{font-variant-numeric:tabular-nums}
+.ticker{background:#14263a;border-top:1px solid rgba(189,141,96,.4);border-bottom:1px solid rgba(189,141,96,.4);position:relative}
+.ticker>div{display:inline-block;min-width:100%;animation:tickerTravel 26s linear infinite}
+.ticker:hover>div{animation-play-state:paused}
+.engineering-focus{position:relative;overflow:hidden;padding:104px 10% 96px;background:linear-gradient(130deg,#13263a 0%,#1c344b 58%,#243f57 100%);color:#f3f0e9}
+.engineering-focus:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(191,211,228,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(191,211,228,.2) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,black,transparent)}
+.engineering-focus-inner{position:relative;z-index:1;max-width:1260px;margin:auto}
+.focus-heading{display:grid;grid-template-columns:1fr 1fr;column-gap:8%;align-items:end;margin-bottom:46px}
+.focus-overline{grid-column:1/-1;font:700 .62rem monospace;letter-spacing:.2em;color:#d2a77c;margin-bottom:20px}
+.focus-heading h2{font:800 clamp(2.4rem,4.8vw,4.6rem)/1.04 Manrope,sans-serif;letter-spacing:-.07em;margin:0;color:#f7f4ed}
+.focus-heading h2 em{font-style:normal;color:#d6ad83}
+.focus-heading>p{max-width:340px;margin:0 0 5px;color:#c1ccd6;font-size:.9rem;line-height:1.8}
+.focus-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.focus-card{position:relative;min-height:270px;padding:27px 25px 22px;border:1px solid rgba(215,226,235,.17);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(8px);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s;overflow:hidden}
+.focus-card:after{content:"";position:absolute;width:190px;height:190px;right:-115px;bottom:-120px;border:1px solid rgba(211,170,128,.3);border-radius:50%;box-shadow:0 0 0 22px rgba(211,170,128,.035),0 0 0 45px rgba(211,170,128,.025);transition:transform .6s}
+.focus-card:hover{transform:translateY(-9px);border-color:rgba(211,170,128,.65);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+.focus-card:hover:after{transform:scale(1.3)}
+.focus-number{position:absolute;top:24px;right:25px;color:#b9c8d5;font:700 .65rem monospace;letter-spacing:.12em}
+.focus-icon{height:66px;width:76px;position:relative;margin-bottom:23px;color:#d7b18b}
+.focus-icon:before,.focus-icon:after,.focus-icon i,.focus-icon b{content:"";position:absolute;display:block;border:1px solid currentColor}
+.chassis-icon:before{left:4px;top:24px;width:66px;height:17px;border-radius:45% 35% 18% 18%;transform:skewX(-18deg)}
+.chassis-icon:after{left:14px;top:39px;width:12px;height:12px;border-radius:50%;box-shadow:40px 0 0 -1px #1c344b,40px 0 0 0 currentColor}
+.chassis-icon i{left:19px;top:10px;width:38px;height:18px;border-bottom:0;transform:skewX(-25deg)}
+.ev-icon:before{left:19px;top:3px;width:34px;height:57px;border-radius:7px}
+.ev-icon:after{left:28px;top:13px;width:16px;height:30px;border-radius:3px}
+.ev-icon i{left:35px;top:21px;width:0;height:15px;border-width:0 0 0 2px;transform:rotate(25deg)}
+.ev-icon b{left:32px;top:30px;width:9px;height:9px;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.simulation-icon:before{left:8px;top:8px;width:56px;height:48px;transform:skewY(-18deg)}
+.simulation-icon:after{left:20px;top:18px;width:31px;height:28px;border-radius:50%;border-style:dashed;animation:spin 14s linear infinite}
+.simulation-icon i{left:34px;top:5px;width:1px;height:54px;border-width:0 0 0 1px}
+.focus-card h3{font:700 1.12rem Manrope,sans-serif;letter-spacing:-.025em;color:#fff;margin:0 0 10px}
+.focus-card p{font-size:.82rem;line-height:1.75;color:#bdcbd7;margin:0;max-width:300px}
+.focus-foot{display:block;margin-top:25px;padding-top:13px;border-top:1px solid rgba(255,255,255,.13);font:700 .55rem monospace;letter-spacing:.15em;color:#d5ad84}
+.focus-blueprint{position:absolute;right:4%;bottom:24px;color:rgba(229,237,243,.34);font: .55rem monospace;letter-spacing:.18em}
+.section-heading h2,.about-grid h2,.skills-grid h2,.certification-heading h2,.education-section h2{letter-spacing:-.075em}
+.project-card{position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.project-card:hover{transform:translateY(-8px)}
+.project-art{overflow:hidden;position:relative}
+.project-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.25) 48%,transparent 72%);transform:translateX(-120%);transition:transform .8s}
+.project-card:hover .project-art:after{transform:translateX(120%)}
+.art-code{font-family:monospace}
+.project-info h3{letter-spacing:-.04em}
+.skills-list>div{transition:padding-left .3s ease,border-color .3s}
+.skills-list>div:hover{padding-left:12px;border-color:#bd8d60}
+.education-list article{transition:background .3s,padding .3s}
+.education-list article:hover{background:rgba(255,255,255,.65);padding-left:18px}
+.contact-section{position:relative;overflow:hidden}
+.contact-section:before{content:"";position:absolute;right:-100px;top:-180px;width:500px;height:500px;border:1px solid rgba(216,180,145,.17);border-radius:50%;box-shadow:0 0 0 40px rgba(216,180,145,.025),0 0 0 80px rgba(216,180,145,.02);pointer-events:none}
+.contact-inner{position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes orbitPulse{from{transform:scale(.96);opacity:.55}to{transform:scale(1.04);opacity:1}}
+@keyframes tickerTravel{from{transform:translateX(0)}to{transform:translateX(-35%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.focus-heading{grid-template-columns:1fr;gap:15px}.focus-cards{grid-template-columns:1fr}.focus-card{min-height:220px}.engineering-focus{padding:78px 7%}.focus-blueprint{display:none}}
+@media(max-width:680px){.brand:after{display:none}.engineering-focus{padding:68px 7%}.focus-heading h2{font-size:2.8rem}.focus-card{min-height:205px}.hero-premium:after{right:-380px}}
+@media(prefers-reduced-motion:reduce){.ticker>div,.hero-premium:after,.focus-icon:after,.reveal{animation:none!important;transition:none!important;opacity:1;transform:none}}
