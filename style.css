@@ -1316,3 +1316,30 @@ img,svg,video{max-width:100%}
  .project-art,.project-feature .project-art{height:230px!important;min-height:230px!important}
  .project-art .project-visual-img{object-fit:cover!important}
 }
+
+
+/* Uploaded project renders — show original full-resolution repository assets. */
+.project-art .project-visual-img{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+  z-index:1!important;
+}
+.art-trolley .project-visual-img{object-position:center center!important}
+.art-solar .project-visual-img{object-position:center center!important}
+.art-charge .project-visual-img{object-position:center center!important}
+.art-trolley .steps,.art-solar .solar-panel,.art-charge .charge-coil{display:none!important}
+.project-art .art-caption,.project-art .art-code{z-index:4!important}
+@media(max-width:680px){
+ .project-art,.project-feature .project-art{height:230px!important;min-height:230px!important}
+ .project-art .project-visual-img{object-fit:cover!important}
+}
