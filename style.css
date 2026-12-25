@@ -919,3 +919,16 @@ main>section{scroll-margin-top:88px}
 @media(prefers-reduced-motion:reduce){
  .scroll-gear{display:none}
 }
+
+
+/* Interactive vertical gear control — drag to navigate */
+.scroll-gear{
+ pointer-events:auto!important;touch-action:none!important;
+ cursor:grab!important;user-select:none;-webkit-user-select:none;
+ opacity:.9!important;z-index:120!important;
+}
+.scroll-gear.is-dragging{cursor:grabbing!important;filter:drop-shadow(0 12px 22px rgba(0,139,190,.28))}
+.scroll-gear svg{transition:filter .18s ease}
+.scroll-gear:hover svg{filter:drop-shadow(0 0 8px rgba(15,166,211,.34))}
+.scroll-gear span{background:rgba(248,252,253,.88);padding:5px 4px;border-radius:3px}
+@media(max-width:680px){.scroll-gear{width:58px!important;opacity:.88!important;right:5px!important}}
