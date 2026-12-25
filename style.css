@@ -752,3 +752,65 @@ footer a{color:#108db7!important}
  .nav{background:#f8fafb!important;border:1px solid rgba(65,139,164,.22)!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-premium:after,.spec-live i,.spec-track i,.spec-wave i{animation:none!important}}
+
+
+/* ===== Final layout repair: visible portrait + natural continuous page flow ===== */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip}
+.site-header{position:sticky;top:0;z-index:100}
+.hero-premium{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)!important;
+ grid-template-areas:"copy visual" "snapshot snapshot"!important;
+ align-items:center!important;
+ column-gap:clamp(36px,6vw,90px)!important;
+ row-gap:34px!important;
+ min-height:0!important;
+ padding:78px max(7%,calc((100% - 1260px)/2)) 48px!important;
+}
+.hero-premium .hero-copy{grid-area:copy;min-width:0;align-self:center}
+.hero-premium .hero-visual{grid-area:visual;position:relative!important;display:block!important;width:100%!important;height:clamp(420px,42vw,560px)!important;min-height:420px!important;overflow:hidden!important;isolation:isolate}
+.hero-premium .portrait-topline{position:absolute!important;z-index:6;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:12px;font-size:.58rem;letter-spacing:.12em}
+.hero-premium .portrait-frame{
+ position:absolute!important;inset:48px 18px 18px!important;
+ display:block!important;width:auto!important;height:auto!important;min-height:0!important;
+ overflow:hidden!important;z-index:1!important;
+ background:#dce7eb!important;border:1px solid rgba(50,121,149,.28)!important;
+ border-radius:5px!important;
+}
+.hero-premium .portrait-frame:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(9,35,48,.02),transparent 62%,rgba(9,35,48,.12))}
+.hero-premium .portrait-frame img.profile-photo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;inset:0!important;left:0!important;top:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center 24%!important;
+ transform:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ z-index:1!important;animation:none!important;
+}
+.hero-premium .portrait-stamp{position:absolute!important;z-index:8;left:-24px!important;bottom:42px!important;max-width:calc(100% + 24px);box-shadow:0 12px 28px rgba(25,65,82,.12)}
+.hero-premium .portrait-index{position:absolute!important;z-index:7;right:22px!important;bottom:18px!important}
+.hero-premium .portrait-side-note{position:absolute!important;z-index:7;right:8px!important;top:48%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.58rem;letter-spacing:.18em}
+.hero-premium .hero-spec-panel{grid-area:snapshot!important;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;max-width:none!important;margin:0!important;z-index:3}
+.hero-premium .hero-scroll-cue{grid-column:1/-1;grid-row:3;position:relative!important;left:auto!important;bottom:auto!important;margin:0!important}
+.hero-premium .hero-spec-panel{grid-row:2}
+.hero-premium .hero-scroll-cue{grid-row:3}
+.ticker{position:relative;clear:both}
+main>section{scroll-margin-top:88px}
+@media(max-width:900px){
+ .hero-premium{grid-template-columns:minmax(0,1fr) minmax(260px,.82fr)!important;column-gap:28px!important;padding:64px 6% 42px!important}
+ .hero-premium .hero-visual{height:430px!important;min-height:430px!important}
+ .hero-premium .portrait-stamp{left:-12px!important;font-size:.58rem}
+}
+@media(max-width:680px){
+ .hero-premium{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:30px!important;padding:58px 7% 38px!important}
+ .hero-premium .hero-copy{width:100%}
+ .hero-premium .hero-visual{width:100%!important;height:390px!important;min-height:390px!important;margin:0!important}
+ .hero-premium .portrait-frame{inset:46px 14px 14px!important}
+ .hero-premium .portrait-stamp{left:8px!important;bottom:28px!important}
+ .hero-premium .hero-spec-panel{width:100%!important;margin:0!important}
+ .hero-premium .hero-scroll-cue{order:4}
+ .hero-premium .spec-metrics{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .hero-premium .spec-metric{padding:14px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
