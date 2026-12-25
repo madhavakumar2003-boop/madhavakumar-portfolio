@@ -1459,3 +1459,31 @@ img,svg,video{max-width:100%}
 @media(max-width:390px){
  .hero-premium .hero-name .hero-degree{display:table;margin:10px 0 0 2px;top:0}
 }
+
+
+/* Prestige inline degree treatment — integrated with the name, no badge or box. */
+.hero-premium .hero-name .hero-degree{
+  display:inline!important;
+  vertical-align:baseline!important;
+  position:relative!important;
+  top:-.12em!important;
+  margin-left:.24em!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  font:600 .205em/1 "DM Sans",sans-serif!important;
+  letter-spacing:.075em!important;
+  color:#8b745f!important;
+  -webkit-text-fill-color:#8b745f!important;
+  white-space:nowrap!important;
+}
+@media(max-width:680px){
+ .hero-premium .hero-name .hero-degree{
+   font-size:.22em!important;margin-left:.2em!important;letter-spacing:.045em!important;top:-.1em!important
+ }
+}
+@media(max-width:390px){
+ .hero-premium .hero-name .hero-degree{display:inline!important;margin:0 0 0 .18em!important}
+}
