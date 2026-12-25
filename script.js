@@ -45,28 +45,46 @@ updateHeader();
 
 
 
-// Drag the mechanical gear vertically to navigate the page.
+// The gear tracks normal page scrolling and can also be dragged to navigate.
 const scrollGear = document.querySelector(".scroll-gear");
-if (scrollGear && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (scrollGear) {
   let dragging = false;
   let pointerOffset = 0;
-  let currentY = Math.max(16, (window.innerHeight - scrollGear.offsetHeight) / 2);
+  let currentY = 100;
+  let scrollFrame = 0;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const setGearY = (y) => {
+  const getBounds = () => {
+    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 78;
     const gearHeight = scrollGear.getBoundingClientRect().height || 110;
-    const travel = Math.max(1, window.innerHeight - gearHeight - 28);
-    currentY = clamp(y, 14, travel + 14);
+    const top = headerHeight + 16; // keep clear of the navigation and "Let's connect"
+    const bottom = Math.max(top + 40, window.innerHeight - gearHeight - 20);
+    return { top, bottom, travel: bottom - top };
+  };
+  const setGearY = (y) => {
+    const bounds = getBounds();
+    currentY = clamp(y, bounds.top, bounds.bottom);
     scrollGear.style.setProperty("--gear-y", currentY + "px");
   };
+  const updateFromPageScroll = () => {
+    if (dragging || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const bounds = getBounds();
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = clamp(window.scrollY / maxScroll, 0, 1);
+      setGearY(bounds.top + progress * bounds.travel);
+      scrollGear.style.setProperty("--gear-turn", (progress * 1080) + "deg");
+      scrollGear.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    });
+  };
   const navigateFromGear = () => {
-    const gearHeight = scrollGear.getBoundingClientRect().height || 110;
-    const travel = Math.max(1, window.innerHeight - gearHeight - 28);
-    const progress = clamp((currentY - 14) / travel, 0, 1);
+    const bounds = getBounds();
+    const progress = clamp((currentY - bounds.top) / bounds.travel, 0, 1);
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     window.scrollTo({ top: progress * maxScroll, behavior: "auto" });
     scrollGear.style.setProperty("--gear-turn", (progress * 1080) + "deg");
+    scrollGear.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
   };
-  setGearY(currentY);
   scrollGear.addEventListener("pointerdown", (event) => {
     dragging = true;
     pointerOffset = event.clientY - currentY;
@@ -80,17 +98,17 @@ if (scrollGear && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     navigateFromGear();
   });
   const stopDragging = () => {
+    if (!dragging) return;
     dragging = false;
     scrollGear.classList.remove("is-dragging");
+    updateFromPageScroll();
   };
   scrollGear.addEventListener("pointerup", stopDragging);
   scrollGear.addEventListener("pointercancel", stopDragging);
-  window.addEventListener("resize", () => {
-    setGearY(currentY);
-    navigateFromGear();
-  });
+  window.addEventListener("scroll", updateFromPageScroll, { passive: true });
+  window.addEventListener("resize", updateFromPageScroll);
+  updateFromPageScroll();
 }
-
 
 // Keyboard-accessible gear navigation: use Up/Down or Page Up/Page Down.
 if (scrollGear) {
